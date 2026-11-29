@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskManager Web</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>TaskManager Web</h1>
+        <p class="subtitle">Gestión de Tareas Académicas</p>
+
+        <!-- SECCIÓN DE AUTENTICACIÓN -->
+        <div id="auth-section">
+            <!-- VISTA DE LOGIN (POR DEFECTO) -->
+            <div id="login-view">
+                <form id="login-form">
+                    <h3>Iniciar Sesión</h3>
+                    <input type="email" id="login-correo" placeholder="Correo electrónico" required>
+                    <input type="password" id="login-password" placeholder="Contraseña" required>
+                    <button type="submit">Entrar</button>
+                </form>
+                <p class="auth-switch">
+                    ¿No tienes cuenta aún? <a href="#" id="show-register">Regístrate aquí</a>
+                </p>
+            </div>
+
+            <!-- VISTA DE REGISTRO (OCULTA INICIALMENTE) -->
+            <div id="register-view" class="hidden">
+                <form id="register-form">
+                    <h3>Crear Cuenta Nueva</h3>
+                    <input type="text" id="reg-nombre" placeholder="Nombre completo" required>
+                    <input type="email" id="reg-correo" placeholder="Correo electrónico" required>
+                    <input type="password" id="reg-password" placeholder="Contraseña" required>
+                    <select id="reg-rol">
+                        <option value="estudiante">Estudiante</option>
+                        <option value="administrador">Administrador</option>
+                    </select>
+                    <button type="submit" class="btn-secondary">Registrarse</button>
+                </form>
+                <p class="auth-switch">
+                    ¿Ya tienes una cuenta? <a href="#" id="show-login">Inicia sesión</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- PANEL PRINCIPAL (OCULTO HASTA INICIAR SESIÓN) -->
+        <div id="dashboard-section" class="hidden">
+            <div class="user-bar">
+                <span id="user-info"></span>
+                <button id="logout-btn" class="btn-delete">Cerrar Sesión</button>
+            </div>
+
+            <form id="task-form">
+                <input type="text" id="titulo" placeholder="Título de la tarea" required>
+                <input type="text" id="materia" placeholder="Materia (ej. Desarrollo Web)" required>
+                <input type="date" id="fechaEntrega" required>
+                <textarea id="descripcion" placeholder="Descripción o detalles (opcional)"></textarea>
+                <button type="submit">Agregar Tarea</button>
+            </form>
+
+            <div id="task-list" class="task-list"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
